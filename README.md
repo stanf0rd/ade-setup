@@ -7,9 +7,10 @@ Dark colors are the hand-tuned ones; light is Solarized Light with a darker fore
 git clone <this repo> ~/dotfiles && ~/dotfiles/install.sh
 ```
 
-Prerequisites on a fresh account: Ghostty, fish 4.x, herdr, Zed, Claude Code, and the fish prompt
+Prerequisites on a fresh account: Ghostty, fish 4.x, herdr, Zed, Codex, Claude Code, and the fish prompt
 (`fisher install jorgebucaran/fisher rafaelrinaldi/pure`). Zed installs the Solarized theme
-extension itself on its next start.
+extension itself on its next start. Codex and Claude Code must support their `plugin` CLI commands;
+the first Ponytail install needs network access to GitHub.
 
 | Path | What |
 | --- | --- |
@@ -19,6 +20,22 @@ extension itself on its next start.
 | `herdr/config.toml` | `[theme] auto_switch = true` |
 | `zed/settings.json` | `theme` and `icon_theme` in `mode: system` |
 | `claude/statusline.sh` | Claude Code status line: model · effort, lines changed vs main, context and 5h/7d limit bars in the prompt colors of the current appearance (needs `jq`) |
+| `codex/config.toml` | Initial Codex defaults: on-request approvals, automatic review and workspace write sandbox |
+| `claude/settings.json` | Initial Claude defaults: Bash sandbox, auto theme, statusline and Ponytail enabled |
 
 `install.sh` symlinks the files. If an app ever rewrites its config and replaces a link with a plain
-file, `install.sh` keeps that file as `*.bak` next to the new link so nothing is lost.
+file, `install.sh` keeps that file as `*.bak` next to the new link. If that backup already exists,
+it stops before replacing either file; move the backup before rerunning.
+
+`install.sh` copies the Codex and Claude templates with mode `0600` only when the destination is
+missing. Existing files and symlinks are left unchanged by seeding; later template edits are not
+reapplied. Codex’s config destination honors `CODEX_HOME`. Credential restrictions are not included.
+
+`install.sh` registers the `DietrichGebert/ponytail` marketplace and installs
+[Ponytail](https://github.com/DietrichGebert/ponytail) through native Codex and Claude commands.
+The initial Claude template enables it; an already installed but disabled Claude plugin stays disabled.
+Native commands can update application-managed plugin configuration and metadata; versions are not
+pinned. Codex hook trust is preserved. After the first Codex install, open `/hooks`, review and trust
+Ponytail’s hooks, then start a new session.
+
+Check installer regressions without changing local configs: `sh check-scripts.sh`.
