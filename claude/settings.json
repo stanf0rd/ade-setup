@@ -1,0 +1,14 @@
+{
+  "sandbox": {
+    "enabled": true
+  },
+  "theme": "auto",
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh",
+    "refreshInterval": 5
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": true
+  }
+}
