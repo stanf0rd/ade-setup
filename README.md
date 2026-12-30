@@ -38,10 +38,12 @@ Dark colors are the hand-tuned ones; light is Solarized Light with a darker fore
 | Path | What |
 | --- | --- |
 | `herdr/plugins/space-agents` | lists each workspace's agents inside its sidebar row, as the `$a1`..`$a6` tokens (needs `jq`) |
-| `herdr/plugins/ticket-token` | shows the ticket ID found in a workspace's git branch as the `$ticket` token; the pattern is in its `sync.sh` |
 
-`install.sh` registers both with `herdr plugin link`. Rerunning it is safe, and herdr does not have
-to be running.
+`install.sh` registers it with `herdr plugin link`. Rerunning the installer is safe, and herdr does
+not have to be running.
+
+The `$ticket` token in the sidebar is filled by a work-only plugin, `herdr/plugins/ticket-token`,
+which git ignores and this repo does not contain. Without it the token stays empty.
 
 ## The agents
 

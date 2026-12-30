@@ -39,7 +39,6 @@ link agents/skills/mr-review ~/.claude/skills/mr-review
 link agents/skills/mr-review ~/.codex/skills/mr-review
 
 herdr plugin link "$D/herdr/plugins/space-agents" >/dev/null
-herdr plugin link "$D/herdr/plugins/ticket-token" >/dev/null
 
 seed codex/config.toml "${CODEX_HOME:-$HOME/.codex}/config.toml"
 seed claude/settings.json "$HOME/.claude/settings.json"
