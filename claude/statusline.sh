@@ -10,6 +10,12 @@ else
 fi
 j=$(cat)
 
+# Usage for agents: idle sessions re-send stale rate_limits on every refresh, so a lower figure for the same window never overwrites.
+u=~/.cache/claude-usage.json
+{ printf '%s\n' "$j"; cat "$u" 2>/dev/null; } | jq -nce 'input.rate_limits as $r | (try input catch null) as $o
+  | select($r.five_hour and ($o.five_hour.resets_at >= $r.five_hour.resets_at and $o.five_hour.used_percentage > $r.five_hour.used_percentage | not))
+  | $r + {written_at: now | floor}' >"$u.$$" 2>/dev/null && mv "$u.$$" "$u" || rm -f "$u.$$"
+
 # Lines changed vs where this branch left the default branch: commits + uncommitted edits, not untracked files.
 # --no-optional-locks so this never fights Claude's own git commands over index.lock.
 git=(git -C "$(jq -r '.workspace.current_dir // .cwd' <<<"$j")" --no-optional-locks)
