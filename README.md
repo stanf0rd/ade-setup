@@ -22,6 +22,7 @@ the first Ponytail install needs network access to GitHub.
 | `claude/statusline.sh` | Claude Code status line: model · effort, lines changed vs main, context and 5h/7d limit bars in the prompt colors of the current appearance (needs `jq`) |
 | `codex/config.toml` | Initial Codex defaults: on-request approvals, automatic review and workspace write sandbox |
 | `claude/settings.json` | Initial Claude defaults: Bash sandbox, auto theme, statusline and Ponytail enabled |
+| `codex/statusline.toml` | Codex native status line: model + reasoning, committed branch changes, context used, and 5h/weekly allowance remaining; colors follow the active Codex theme |
 | `claude/CLAUDE.md` | user-level Claude Code instructions: delegate research, chores and implementation to subagents |
 | `agents/AGENTS.md` | agent rules shared by Claude Code and Codex |
 | `agents/usage.sh` | prints Claude and Codex usage (5h and weekly) and which pool to use for the next worker; the Claude figures come from a cache that `claude/statusline.sh` writes (needs `rg`, `jq`) |
@@ -43,5 +44,11 @@ The initial Claude template enables it; an already installed but disabled Claude
 Native commands can update application-managed plugin configuration and metadata; versions are not
 pinned. Codex hook trust is preserved. After the first Codex install, open `/hooks`, review and trust
 Ponytail’s hooks, then start a new session.
+
+The Codex status line stays machine-local. To restore `codex/statusline.toml`,
+open `/statusline` in Codex, select `model-with-reasoning`, `branch-changes`, `context-used`,
+`five-hour-limit`, and `weekly-limit` in that order, and enable theme colors. Alternatively, merge
+the fragment's two settings into the existing `[tui]` section in `~/.codex/config.toml` (create that
+section only if absent), then restart Codex. Preserve the rest of the config.
 
 Check installer regressions without changing local configs: `sh check-scripts.sh`.
