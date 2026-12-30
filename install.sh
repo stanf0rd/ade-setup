@@ -29,6 +29,14 @@ link fish/themes/mine.theme ~/.config/fish/themes/mine.theme
 link herdr/config.toml      ~/.config/herdr/config.toml
 link zed/settings.json      ~/.config/zed/settings.json
 link claude/statusline.sh   ~/.claude/statusline.sh
+link claude/CLAUDE.md       ~/.claude/CLAUDE.md
+link agents/AGENTS.md       ~/.codex/AGENTS.md
+link agents/skills/proportionality-review ~/.claude/skills/proportionality-review
+link agents/skills/proportionality-review ~/.codex/skills/proportionality-review
+link agents/skills/evidence-review ~/.claude/skills/evidence-review
+link agents/skills/evidence-review ~/.codex/skills/evidence-review
+link agents/skills/mr-review ~/.claude/skills/mr-review
+link agents/skills/mr-review ~/.codex/skills/mr-review
 
 seed codex/config.toml "${CODEX_HOME:-$HOME/.codex}/config.toml"
 seed claude/settings.json "$HOME/.claude/settings.json"
