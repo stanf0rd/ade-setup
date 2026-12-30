@@ -10,7 +10,7 @@ My agentic development environment on macOS. Two things live here:
 ## Install
 
 ```sh
-git clone <this repo> ~/dotfiles && ~/dotfiles/install.sh
+git clone https://github.com/stanf0rd/ade-setup ~/dotfiles && ~/dotfiles/install.sh
 ```
 
 The clone has to live at `~/dotfiles`: the agent rules refer to files there by that path.
@@ -65,30 +65,22 @@ point at nothing.
 
 ## What `install.sh` does
 
-It symlinks the theme files, `claude/statusline.sh`, `claude/CLAUDE.md` (to `~/.claude/CLAUDE.md`),
-`agents/AGENTS.md` (to `~/.codex/AGENTS.md`) and the three skills (to both `~/.claude/skills` and
-`~/.codex/skills`). If an app ever rewrites its config and replaces a link with a plain file,
-`install.sh` keeps that file as `*.bak` next to the new link. If that backup already exists, it stops
-before replacing either file; move the backup before rerunning.
-
-It copies the Codex and Claude templates with mode `0600` only when the destination is missing.
-Existing files and symlinks are left unchanged by seeding; later template edits are not reapplied.
-Codex’s config destination honors `CODEX_HOME`. Credential restrictions are not included.
-
-It registers the `DietrichGebert/ponytail` marketplace and installs
-[Ponytail](https://github.com/DietrichGebert/ponytail) through native Claude commands, and through
-Codex commands when `codex` is installed. The initial Claude template enables it; an already
-installed but disabled Claude plugin stays disabled. Native commands can update application-managed
-plugin configuration and metadata; versions are not pinned. Codex hook trust is preserved. After the
-first Codex install, open `/hooks`, review and trust Ponytail’s hooks, then start a new session.
+- **Links** the theme files, `claude/statusline.sh`, `claude/CLAUDE.md` (to `~/.claude/CLAUDE.md`),
+  `agents/AGENTS.md` (to `~/.codex/AGENTS.md`) and the three skills (to both `~/.claude/skills` and
+  `~/.codex/skills`). A plain file already in a link's place is kept as `*.bak`; if that backup
+  exists too, the script stops until you move it.
+- **Copies** `codex/config.toml` and `claude/settings.json` only where the destination is missing,
+  so your own settings are never overwritten and later template edits are not reapplied.
+- **Installs** [Ponytail](https://github.com/DietrichGebert/ponytail) for Claude Code, and for Codex
+  when `codex` is installed. After the first Codex install, open `/hooks`, trust Ponytail's hooks
+  and start a new session.
 
 ## By hand
 
 The Codex status line stays machine-local. To restore `codex/statusline.toml`,
 open `/statusline` in Codex, select `model-with-reasoning`, `branch-changes`, `context-used`,
 `five-hour-limit`, and `weekly-limit` in that order, and enable theme colors. Alternatively, merge
-the fragment's two settings into the existing `[tui]` section in `~/.codex/config.toml` (create that
-section only if absent), then restart Codex. Preserve the rest of the config.
+the fragment's two settings into the `[tui]` section of `~/.codex/config.toml` and restart Codex.
 
 After `install.sh`: reload Ghostty with `cmd+shift+,`, run `herdr server reload-config`, and open a
 new fish shell.
