@@ -41,8 +41,10 @@ link agents/skills/mr-review ~/.codex/skills/mr-review
 seed codex/config.toml "${CODEX_HOME:-$HOME/.codex}/config.toml"
 seed claude/settings.json "$HOME/.claude/settings.json"
 
-codex plugin marketplace add DietrichGebert/ponytail
-codex plugin add ponytail@ponytail
+if command -v codex >/dev/null; then
+    codex plugin marketplace add DietrichGebert/ponytail
+    codex plugin add ponytail@ponytail
+fi
 claude plugin marketplace add DietrichGebert/ponytail --scope user
 claude plugin install ponytail@ponytail --scope user
 
