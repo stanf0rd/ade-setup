@@ -22,6 +22,7 @@ the first Ponytail install needs network access to GitHub.
 | `claude/statusline.sh` | Claude Code status line: model · effort, lines changed vs main, context and 5h/7d limit bars in the prompt colors of the current appearance (needs `jq`) |
 | `codex/config.toml` | Initial Codex defaults: on-request approvals, automatic review and workspace write sandbox |
 | `claude/settings.json` | Initial Claude defaults: Bash sandbox, auto theme, statusline and Ponytail enabled |
+| `agents/usage.sh` | prints Claude and Codex usage (5h and weekly) and which pool to use for the next worker; the Claude figures come from a cache that `claude/statusline.sh` writes (needs `rg`, `jq`) |
 
 `install.sh` symlinks the files. If an app ever rewrites its config and replaces a link with a plain
 file, `install.sh` keeps that file as `*.bak` next to the new link. If that backup already exists,
